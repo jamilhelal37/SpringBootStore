@@ -1,0 +1,4 @@
+spring:
+  datasource:
+    url: ${SPRING_DATSOURCE_URL}
+websiteUrl: http://MYSTORE.COM/

@@ -1,9 +1,18 @@
 spring:
   application:
     name: store
-  datasource:
-    url: jdbc:mysql://localhost:3306/store_api?createDatabaseIfNotExist=true
-    username: root
-    password: MyPassword!
-  jpa:
-    show-sql: true
+  profiles:
+    active: dev
+  flyway:
+      enabled: true
+springdoc:
+  swagger-ui:
+    enabled: false
+  jwt:
+    secret: ${JWT_SECRET}
+    accessTokenExpiration: 7200
+    refreshTokenExpiration: 604800
+stripe:
+    secretkey: ${STRIPE_SECRET_KEY}
+    webhookSecretKey: ${STRIPE_WEBHOOK_SECRET_KEY}
+
